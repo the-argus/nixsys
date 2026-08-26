@@ -28,6 +28,7 @@
     ./blugon.nix
     ./lf.nix
     ./ntfy.nix
+    ./tmux.nix
     # ./vscode.nix
     # ./webcord.nix
     banner.module
