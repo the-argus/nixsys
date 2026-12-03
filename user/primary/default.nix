@@ -58,6 +58,10 @@
     ];
   };
 
+  home.sessionVariables = {
+    CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES = 1;
+  };
+
   # extra packages
   home.packages = with pkgs;
     [
