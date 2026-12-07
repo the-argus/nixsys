@@ -20,8 +20,7 @@ in {
   };
 
   gtkNix =
-    pkgs.lib.mkIf
-    (
+    pkgs.lib.mkIf (
       if (builtins.typeOf gtk.theme == "string")
       then (gtk.theme == "gtkNix")
       else false
@@ -33,7 +32,7 @@ in {
         disabled-opacity = 0.6;
       };
       palette = config.banner.palette;
-  };
+    };
 
   gtk = {
     enable = true;
@@ -44,9 +43,12 @@ in {
 
     iconTheme = gtk.iconTheme;
 
+    # legacy behavior, apparently the new default is "null"
+    # I do not know whether gtk4 theming actually works or if this matters, but I don't want to debug that
+    gtk4.theme = config.gtk.theme;
+
     theme =
-      pkgs.lib.mkIf
-      (
+      pkgs.lib.mkIf (
         if (builtins.typeOf gtk.theme == "string")
         then
           (
