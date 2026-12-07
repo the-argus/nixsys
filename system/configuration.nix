@@ -131,7 +131,6 @@
     ];
   };
 
-  services.mullvad-vpn.enable = true;
   networking.firewall.checkReversePath = "loose";
   networking.wireguard.enable = true;
 
@@ -147,7 +146,6 @@
       wget
       curl
       ffmpeg
-      mullvad-vpn
 
       # util
       git
