@@ -247,7 +247,7 @@ in {
     #   zstyle ':autocomplete:*' widget-style menu-select
     # '';
 
-    initExtra = with plugins; ''
+    initContent = with plugins; ''
       # PLUGINS----------------------------------------------------------------
       ${sandboxd.init}
       ${zsh-completions.init}
