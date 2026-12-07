@@ -161,6 +161,8 @@
       # element-desktop
       # myPackages.xgifwallpaper
 
+      gnome-connections # remote desktop connection client
+
       # tui
       cava
 
