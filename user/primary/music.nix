@@ -39,7 +39,7 @@ in {
       # plugins packaged in nixpkgs already
       wrapped = with mpkgs.lib; [
         (wrapPluginPath pkgs.zam-plugins "lib/vst")
-        (wrapPluginPath pkgs.surge-XT "lib/vst3")
+        (wrapPluginPath pkgs.surge-xt "lib/vst3")
         (wrapPluginPath pkgs.oxefmsynth "lib/lxvst")
         (wrapPluginPath unstable.chow-phaser "lib/vst3")
         (wrapPluginPath unstable.odin2 "lib/vst3/Odin2.vst3/Contents/x86_64-linux")
