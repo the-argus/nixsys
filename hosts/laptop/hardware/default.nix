@@ -94,7 +94,7 @@
       default_session = {
         command = ''
           ${pkgs.greetd.tuigreet}/bin/tuigreet \
-          --sessions ${pkgs.xorg.xinit}/bin/startx,${pkgs.sway}/bin/sway \
+          --sessions ${pkgs.xinit}/bin/startx,${pkgs.sway}/bin/sway \
           --time \
           --issue \
           --remember \
