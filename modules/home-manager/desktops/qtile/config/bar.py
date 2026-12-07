@@ -60,7 +60,7 @@ windowname = [
 ]
 
 systray = [
-    widget.StatusNotifier,
+    widget.Systray,
     {
         "background": colors["ansi00"],
         "foreground": DEFAULT_FG,
