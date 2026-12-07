@@ -48,6 +48,11 @@ in {
           else "False"
         }
         terminal = "${config.desktops.terminal}/bin/${config.desktops.terminal.pname}"
+        iconTheme = ${
+          if config.system.theme.gtk ? iconTheme
+          then "\"${config.system.theme.gtk.iconTheme.name}\""
+          else "None"
+        }
       '';
 
       # translate nix banner palette into python

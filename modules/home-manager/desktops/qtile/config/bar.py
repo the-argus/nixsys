@@ -2,7 +2,7 @@ from libqtile import qtile, widget, bar
 from libqtile.lazy import lazy
 from font import font, windowname
 from color import colors
-from info import hardware
+from info import hardware, iconTheme
 from layouts import MARGIN, BORDER_WIDTH
 import os
 
@@ -60,11 +60,11 @@ windowname = [
 ]
 
 systray = [
-    widget.Systray,
+    widget.StatusNotifier,
     {
         "background": colors["ansi00"],
         "foreground": DEFAULT_FG,
-        "theme_path": "rose-pine-gtk",
+        "icon_theme": iconTheme,
     },
 ]
 
