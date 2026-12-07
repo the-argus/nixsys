@@ -57,6 +57,11 @@
     ];
   };
 
+  services.tailscale-systray = {
+    enable = true;
+    theme = "light:nobg";
+  };
+
   # extra packages
   home.packages = with pkgs;
     [
