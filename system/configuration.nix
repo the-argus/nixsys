@@ -145,6 +145,10 @@
     extraSetFlags = ["--netfilter-mode=nodivert"]; # disable tailscale not using nixos firewall rules on traffic coming through the tailnet
   };
 
+  networking.networkmanager.plugins = with pkgs; [
+    networkmanager-openvpn
+  ];
+
   networking.firewall.checkReversePath = "loose";
   networking.wireguard.enable = true;
 
