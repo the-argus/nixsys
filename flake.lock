@@ -340,11 +340,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790085011,
-        "narHash": "sha256-MrB68JVQf+LcUokqs+2z2wXPGGp4g81sx4or9oG7GuM=",
+        "lastModified": 1796243989,
+        "narHash": "sha256-fMaPJaPjwpO1F9cdMnuVPHUPW7i3Hube4Fc97Usak8g=",
         "ref": "refs/heads/main",
-        "rev": "3882f8997768da794ac3239756fefd4f5ce2edad",
-        "revCount": 131,
+        "rev": "a54cb942a39072193a86918d4d71bd488889728b",
+        "revCount": 166,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/the-argus/nvim-config"
