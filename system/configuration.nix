@@ -131,6 +131,12 @@
     ];
   };
 
+  services.tailscale = {
+    enable = true;
+    extraDaemonFlags = ["--no-logs-no-support"]; # disable telemetry
+    extraSetFlags = ["--netfilter-mode=nodivert"]; # disable tailscale not using nixos firewall rules on traffic coming through the tailnet
+  };
+
   networking.firewall.checkReversePath = "loose";
   networking.wireguard.enable = true;
 
@@ -146,6 +152,8 @@
       wget
       curl
       ffmpeg
+
+      tailscale
 
       # util
       git
