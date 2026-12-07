@@ -5,7 +5,7 @@
   homeDirectory,
   mpkgs,
   ...
-}: let 
+}: let
   ypkg = unstable.yabridge.override (_: {
     version = "4.0.2";
   });

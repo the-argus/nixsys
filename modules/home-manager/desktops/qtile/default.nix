@@ -27,8 +27,8 @@ in {
             builtins.concatStringsSep "\n"
             ((pkgs.callPackage ../../../../lib/home-manager/xorg.nix {inherit config;})
               .mkAutoStart {
-                picomConfigLocation = "~/.config/qtile/config/picom.conf";
-              })
+              picomConfigLocation = "~/.config/qtile/config/picom.conf";
+            })
           }
         '';
         executable = true;

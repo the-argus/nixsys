@@ -67,7 +67,7 @@
     };
     swraid.enable = false;
 
-    supportedFilesystems = [ "ntfs" ];
+    supportedFilesystems = ["ntfs"];
   };
 
   # desktops ------------------------------------------------------------------

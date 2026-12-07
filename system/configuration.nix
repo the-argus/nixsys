@@ -24,7 +24,8 @@
 
   # PAM authentication for yubikey/solokey
   # line to add with mkOverride: "auth       required   pam_u2f.so"
-  services.udev.extraRules = ''    ACTION!="add|change", GOTO="solokeys_end"
+  services.udev.extraRules = ''
+    ACTION!="add|change", GOTO="solokeys_end"
     # SoloKeys rule
 
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="a2ca", TAG+="uaccess"
@@ -34,16 +35,20 @@
   # line that might be necessary to add:
   # @include common-auth
   security.pam.u2f.enable = true;
-  security.pam.services.login.text = lib.mkDefault (lib.mkBefore ''
-    auth sufficient pam_u2f.so
-  '');
-  security.pam.services.sudo.text = pkgs.lib.mkDefault (pkgs.lib.mkBefore ''
-    auth sufficient pam_u2f.so
-  '');
+  security.pam.services.login.text = lib.mkDefault (
+    lib.mkBefore ''
+      auth sufficient pam_u2f.so
+    ''
+  );
+  security.pam.services.sudo.text = pkgs.lib.mkDefault (
+    pkgs.lib.mkBefore ''
+      auth sufficient pam_u2f.so
+    ''
+  );
 
-  environment.etc.issue.source =
-    lib.mkForce (pkgs.writeText "issue"
-      (import ../assets/issues/braille-large-welcome.nix {inherit username;}));
+  environment.etc.issue.source = lib.mkForce (
+    pkgs.writeText "issue" (import ../assets/issues/braille-large-welcome.nix {inherit username;})
+  );
 
   # enable nix flakes
   nix = let
@@ -57,7 +62,10 @@
       #   options = "--delete-old";
       # };
       settings = {
-        extra-experimental-features = ["nix-command" "flakes"];
+        extra-experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         substituters = [
           "https://cache.nixos.org/"
           # ] ++ (if useMusl then [

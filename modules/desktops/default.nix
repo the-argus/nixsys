@@ -111,7 +111,7 @@ in {
       # characters
       #
       # nerd-fonts.comic-shanns-mono
-      
+
       # cyberpunk hacker font thats actually readable. only issue is that some
       # characters are just too stylized and draw attention. these are the
       # square brackets, zero, comma, and semicolon, and probably others.
