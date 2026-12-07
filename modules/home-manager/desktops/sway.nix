@@ -118,10 +118,6 @@ in {
               tap = "enabled";
               natural_scroll = "disabled";
             };
-
-            "type:keyboard" = {
-              xkb_layout = "custom";
-            };
           };
         };
       extraConfig = ''
