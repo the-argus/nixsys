@@ -28,7 +28,7 @@ in {
     environment.systemPackages = with pkgs; [
       xmousepasteblock
       python3Packages.psutil # cpu widget
-      xfce.xfce4-clipman-plugin
+      xfce4-clipman-plugin
       dunst
       rofi
       flameshot

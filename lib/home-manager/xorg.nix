@@ -45,7 +45,7 @@ in rec {
   in
     map execFunc ([
         "${pkgs.dunst}/bin/dunst"
-        "${pkgs.xfce.xfce4-clipman-plugin}/bin/xfce4-clipman"
+        "${pkgs.xfce4-clipman-plugin}/bin/xfce4-clipman"
         "${pkgs.xclip}/bin/xclip"
         "${picomPkg}/bin/picom --config ${picomConfigLocation} > ~/picom.log 2>&1"
         "${pkgs.xorg.setxkbmap}/bin/setxkbmap -layout custom"
