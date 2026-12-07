@@ -60,7 +60,7 @@
   # extra packages
   home.packages = with pkgs;
     [
-      (nvim-config.packages.${pkgs.system}.mkNeovim {
+      (nvim-config.packages.${pkgs.stdenv.hostPlatform.system}.mkNeovim {
         viAlias = true;
         vimAlias = true;
         latestZls = unstable.zls_0_16;
@@ -71,7 +71,7 @@
       obsidian
 
       (
-        bitwarden-rofi.packages.${pkgs.system}.default.override
+        bitwarden-rofi.packages.${pkgs.stdenv.hostPlatform.system}.default.override
         # roughly 300 hours lol
         {autoLock = 1000000;}
       )

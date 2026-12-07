@@ -92,7 +92,8 @@
       fs = finalizeSettings settings;
     in
       nixpkgs.lib.nixosSystem {
-        inherit (fs) pkgs system;
+        inherit (fs) pkgs;
+        inherit (fs.pkgs.stdenv.hostPlatform) system;
         specialArgs =
           inputs
           // fs.extraSpecialArgs
@@ -133,7 +134,7 @@
         modules =
           [
             userFolder
-            audio-plugins.homeManagerModules.${fs.system}
+            audio-plugins.homeManagerModules.${fs.pkgs.stdenv.hostPlatform.system}
 
             ./modules/color/themes.nix
             ./modules/home-manager
@@ -151,7 +152,7 @@
           // {
             inherit (fs) homeDirectory;
             inherit firefox-addons;
-            mpkgs = audio-plugins.mpkgSets.${fs.system};
+            mpkgs = audio-plugins.mpkgSets.${fs.pkgs.stdenv.hostPlatform.system};
           }
           // fs.extraExtraSpecialArgs
           // {

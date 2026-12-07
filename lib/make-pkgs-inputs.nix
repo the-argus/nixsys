@@ -3,7 +3,7 @@
   settings,
 }: let
   inherit (settings.optimization) useMusl useFlags useClang;
-  inherit (settings) allowedUnfree system name;
+  inherit (settings) allowedUnfree system;
 in {
   config =
     # always needs allowBroken and allowedUnfree

@@ -10,7 +10,7 @@
   ];
 
   home.packages = with pkgs; [
-    (nvim-config.packages.${pkgs.system}.mkNeovim {
+    (nvim-config.packages.${pkgs.stdenv.hostPlatform.system}.mkNeovim {
       minimal = true;
       pluginsArgs = {
         bannerPalette = config.system.theme.scheme;
