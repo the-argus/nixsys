@@ -1,6 +1,5 @@
 {
   config,
-  options,
   unstable,
   pkgs,
   lib,
@@ -15,7 +14,7 @@ in {
 
   config = mkIf cfg.enable {
     services.xserver.enable = true;
-    services.xserver.desktopManager.gnome.enable = true;
+    services.desktopManager.gnome.enable = true;
 
     desktops.wayland.enable = true;
 
@@ -57,7 +56,7 @@ in {
         gnome-terminal
       ]);
 
-    hardware.pulseaudio.enable = false;
+    services.pulseaudio.enable = false;
 
     environment.gnome.excludePackages =
       (with pkgs; [

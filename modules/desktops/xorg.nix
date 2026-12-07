@@ -33,7 +33,7 @@ in {
         then {
           excludePackages = with pkgs; [
             xterm
-            xorg.xf86inputevdev.out
+            xf86inputevdev.out
           ];
         }
         else {}
@@ -44,8 +44,8 @@ in {
       xclip
       xcolor
       ueberzug
-      xorg.xauth
-      xorg.xf86inputsynaptics
+      xauth
+      xf86inputsynaptics
     ];
   };
 }

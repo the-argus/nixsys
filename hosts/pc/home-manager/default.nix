@@ -35,8 +35,8 @@
     xclip
     xcolor
     ueberzug
-    xorg.xauth
-    xorg.xf86inputsynaptics
+    xauth
+    xf86inputsynaptics
 
     # fonts
     fira-code

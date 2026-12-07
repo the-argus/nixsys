@@ -51,7 +51,7 @@ in {
     # packages-------------------------------------------------------------------
     environment.systemPackages = with pkgs; [
       pulseaudio
-      xorg.xf86inputlibinput
+      xf86inputlibinput
       libinput
     ];
 
@@ -163,7 +163,7 @@ in {
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
+    services.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
 
     hardware.acpilight.enable = true;
     # backlight permissions

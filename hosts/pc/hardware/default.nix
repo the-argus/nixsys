@@ -101,7 +101,7 @@
         command = ''
           ${pkgs.cage}/bin/cage ${pkgs.greetd.gtkgreet}/bin/gtkgreet \
         '';
-        # --sessions ${pkgs.xorg.xinit}/bin/startx,${pkgs.sway}/bin/sway \
+        # --sessions ${pkgs.xinit}/bin/startx,${pkgs.sway}/bin/sway \
         # --time \
         # --issue \
         # --remember \

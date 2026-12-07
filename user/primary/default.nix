@@ -113,7 +113,7 @@
       nix-prefetch-scripts
       repgrep
       myPackages.ctrlf
-      # xorg.xhost
+      # xhost
       ripgrep
       duf
       fd

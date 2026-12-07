@@ -56,12 +56,12 @@ stdenv.mkDerivation rec {
 
   postFixup = let
     dynamicLibraryPath = lib.makeLibraryPath ([
-        xorg.libX11
-        xorg.libXcursor
-        xorg.libXext
-        xorg.libXinerama
-        xorg.libXrandr
-        xorg.libXi
+        libX11
+        libXcursor
+        libXext
+        libXinerama
+        libXrandr
+        libXi
         fontconfig.lib
         libxkbcommon
         libGL
