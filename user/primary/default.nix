@@ -131,6 +131,23 @@
       nix-direnv
       # tigervnc
 
+      (sccache.overrideAttrs (
+        finalAttrs: _: {
+          src = pkgs.fetchFromGitHub {
+            owner = "the-argus";
+            repo = "sccache";
+            rev = "982a2610628e6085f5b9295db5e61024dc584042";
+            hash = "sha256-yuCr9bE3PTlkhoI9IL2bO2//cbtd+H4WtSVNeNgeCTM=";
+          };
+          # apparently overrideAttrs doesn't really work for nested stuff like this, or something (or maybe cargoDeps
+          # gets evaluated externally by nixpkgs before it gets passed here?) so we have to override all of cargoDeps just to set hash
+          cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+            inherit (finalAttrs) pname version src;
+            hash = "sha256-PwmbNRNrC4NionVVc6mcepXI7P9VlYf6//AtljzuBVI=";
+          };
+        }
+      ))
+
       myPackages.symlk
     ]
     ++ (lib.lists.optionals (!config.system.minimal) [
