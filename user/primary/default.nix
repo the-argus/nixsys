@@ -111,6 +111,8 @@
       # cli
       unstable.claude-code
 
+      myPackages.nix-develop-sandbox
+
       distrobox
       bitwarden-cli
       # trash-cli
