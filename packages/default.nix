@@ -47,4 +47,5 @@
   neuwld = callPackage ./neuwld {};
   neuswc = callPackage ./neuswc {inherit neuwld;};
   hevel = callPackage ./hevel {inherit neuswc;};
+  nix-develop-sandbox = callPackage ./nix-develop-sandbox {};
 }
