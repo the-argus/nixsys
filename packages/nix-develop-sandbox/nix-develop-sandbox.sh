@@ -42,7 +42,6 @@ PROJECT_DIR="$(cd "$RAW_PROJECT_DIR" && pwd)"
 FLAKE_OUTPUT_ATTRIBUTE="${1#"$RAW_PROJECT_DIR"}"
 shift # remove the flake arg so the args list is just the remaining ones which will be passed to nix
 ENV_DIR="$(cd "$PROJECT_DIR" && cd "${NIX_DEVELOP_SANDBOX_ENV_DIR:-..}" && pwd)"
-FLAKE_INSTALLABLE="${ENV_DIR}${FLAKE_OUTPUT_ATTRIBUTE}"
 SANDBOX_HOME_DIR="$ENV_DIR/_sandbox_home"
 
 command -v bwrap >/dev/null 2>&1 || { echo "bwrap not found"; exit 1; }
@@ -51,7 +50,7 @@ NIX_EXTRA_FLAGS=(--extra-experimental-features "nix-command flakes")
 HOST_SHELL_PROGRAM_NAME="${SHELL##*/}"
 
 build_flake_nixpackage() {
-    "$NIX_BIN_REAL" "${NIX_EXTRA_FLAGS[@]}" build --no-link --print-out-paths --inputs-from "$ENV_DIR" "nixpkgs#$1^out"
+    "$NIX_BIN_REAL" "${NIX_EXTRA_FLAGS[@]}" build --no-link --print-out-paths --inputs-from "$ENV_DIR" "nixpkgs#$1^${2:-out}"
 }
 
 has_command_argument() {
@@ -82,6 +81,11 @@ bash_package=$(build_flake_nixpackage bash)
 coreutils_package=$(build_flake_nixpackage coreutils)
 zsh_package=$(build_flake_nixpackage zsh)
 keyutils_package=$(build_flake_nixpackage keyutils)
+jq_package=$(build_flake_nixpackage jq bin)
+
+# flake.nix will be inside of a git repo so copy that repo into the store and only mount that. ideally nobody is commit secrets or anything to this env repo
+archived_env_flake_path=$("$NIX_BIN_REAL" "${NIX_EXTRA_FLAGS[@]}" flake archive --json "$ENV_DIR" | "$jq_package/bin/jq" --raw-output .path)
+FLAKE_INSTALLABLE="path:${archived_env_flake_path}${FLAKE_OUTPUT_ATTRIBUTE}"
 
 # now we pass through a lot of stuff for basic users and network to work. we mount the _sandbox_home to $HOME in the container, though,
 # so that all user credentials, etc. are hidden, but things can be mounted by adding lines like
@@ -101,8 +105,6 @@ bwrap_arguments=(
 
     --bind    "$SANDBOX_HOME_DIR"     "$HOME"
     --bind    "$PROJECT_DIR"          "$PROJECT_DIR"
-    --ro-bind "$ENV_DIR/flake.nix"    "$ENV_DIR/flake.nix"
-    --ro-bind "$ENV_DIR/flake.lock"   "$ENV_DIR/flake.lock"
 
     --ro-bind /etc/resolv.conf                   /etc/resolv.conf
     --ro-bind /etc/hosts                         /etc/hosts
