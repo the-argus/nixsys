@@ -108,6 +108,7 @@
       unstable.claude-code
 
       myPackages.nix-develop-sandbox
+      bubblewrap
 
       distrobox
       bitwarden-cli
